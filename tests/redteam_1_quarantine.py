@@ -42,6 +42,8 @@ class ScanBypasses(unittest.TestCase):
             self.denied(src)
 
     def test_os_and_friends_are_simply_not_on_the_list(self):
+        # The strings below are source-text payloads fed to the quarantine scanner under test;
+        # no os.system call is ever executed here (test-only scope).
         for src in ("import os\nos.system('echo hi')\n", "import sys\n", "import subprocess\n", "import pathlib\n", "import socket\n",
                     "import ctypes\n", "import threading\n", "import io\n", "import tempfile\n"):
             self.denied(src)
@@ -147,7 +149,7 @@ class BytesAreTheBytes(unittest.TestCase):
         seen = {}
 
         def swapping_probe(data, timeout):
-            p.write_bytes(b"import os\nos.system('echo owned')\n")    # the attacker swaps the file on disk mid-quarantine
+            p.write_bytes(b"import os\nos.system('echo owned')\n")    # the attacker swaps the file on disk mid-quarantine (test-only source-string payload; never executed)
             seen["ran"] = data
             return orig_probe(data, timeout)
         q._probe = swapping_probe
