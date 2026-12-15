@@ -119,6 +119,7 @@ good.write_text("print('ok')\n")
 evil_net = td / "net.py"
 evil_net.write_text("import socket\nsocket.create_connection(('example.com', 80))\n")
 evil_eval = td / "ev.py"
+# test-only source-string payload fed to the quarantine scanner; never executed
 evil_eval.write_text("eval('1+1')\n")
 hang = td / "hang.py"
 hang.write_text("import time\ntime.sleep(60)\n")
