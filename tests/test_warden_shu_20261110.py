@@ -1,10 +1,14 @@
 """tests for the Warden (continuous in-sandbox enforcement) and the SHU (terminal cell + verified escape check)."""
+import os
 import pathlib
 import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
-sys.path.insert(0, r"C:\Users\jjb20\vega_runtime\PUBLIC_STAGING\vega-custody-sdk\src")
+# Neutral resolution of the vega-custody-sdk source tree (no absolute personal paths).
+_custody_src = os.environ.get("VEGA_CUSTODY_SDK_SRC") or str(
+    pathlib.Path(__file__).resolve().parents[2] / "vega-custody-sdk" / "src")
+sys.path.insert(0, _custody_src)
 
 from vega_custody.dag.dag import Dag
 from vega_pareah.adapter import shu, warden
